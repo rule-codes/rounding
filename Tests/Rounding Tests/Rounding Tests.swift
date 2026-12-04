@@ -38,5 +38,18 @@ extension `Rounding Tests` {
                 }
             }
         }
+
+        @Test func `Rounding increments the magnitude from sign parity and fraction`() throws {
+            #expect(try !Rounding.away.increments(sign: .plus, parity: .even, fraction: nil))
+            #expect(try Rounding.down.increments(sign: .minus, parity: .even, fraction: .less))
+            #expect(try !Rounding.down.increments(sign: .plus, parity: .even, fraction: .less))
+            #expect(try Rounding.even.increments(sign: .plus, parity: .odd, fraction: .equal))
+            #expect(try !Rounding.even.increments(sign: .plus, parity: .even, fraction: .equal))
+            #expect(try Rounding.odd.increments(sign: .plus, parity: .even, fraction: .less))
+            #expect(try !Rounding.odd.increments(sign: .plus, parity: .odd, fraction: .greater))
+            #expect(throws: Rounding.Error.inexact) {
+                try Rounding.exact.increments(sign: .plus, parity: .even, fraction: .less)
+            }
+        }
     }
 }

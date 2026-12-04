@@ -5,18 +5,14 @@ let package = Package(
     name: "rounding",
     platforms: [.macOS(.v27), .iOS(.v27), .tvOS(.v27), .watchOS(.v27), .visionOS(.v27)],
     products: [
-        .library(name: "Rounding", targets: ["Rounding"]),
-        .library(name: "Rounding Foundation Integration", targets: ["Rounding Foundation Integration"]),
-        .library(name: "Rounding Test Support", targets: ["Rounding Test Support"]),
+        .library(name: "Rounding", targets: ["Rounding"])
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/order", branch: "main")
     ],
     targets: [
         .target(name: "Rounding", dependencies: [.product(name: "Order", package: "order")], path: "Sources/Rounding"),
-        .target(name: "Rounding Foundation Integration", dependencies: [.target(name: "Rounding")], path: "Sources/Rounding Foundation Integration"),
-        .target(name: "Rounding Test Support", dependencies: [.target(name: "Rounding")], path: "Tests/Support"),
-        .testTarget(name: "Rounding Tests", dependencies: [.target(name: "Rounding"), .target(name: "Rounding Test Support")], path: "Tests/Rounding Tests"),
+        .testTarget(name: "Rounding Tests", dependencies: [.target(name: "Rounding")], path: "Tests/Rounding Tests"),
     ],
     swiftLanguageModes: [.v6]
 )
