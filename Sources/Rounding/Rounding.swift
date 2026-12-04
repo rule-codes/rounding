@@ -65,6 +65,19 @@ extension Rounding {
         }
     }
 
+    @available(*, deprecated, message: "rewrite: increments(sign: $0 ? .minus : .plus, parity: $1 ? .odd : .even, fraction: $2)")
+    public func incrementsMagnitude(
+        isNegative: Bool,
+        integralPartIsOdd: Bool,
+        fractionComparedToHalf: Order.Comparison?
+    ) throws(Error) -> Bool {
+        try increments(
+            sign: isNegative ? .minus : .plus,
+            parity: integralPartIsOdd ? .odd : .even,
+            fraction: fractionComparedToHalf
+        )
+    }
+
     public func callAsFunction<T: FloatingPoint>(_ value: T) throws(Error) -> T {
         guard value.isFinite else { throw .nonfinite }
         let integral = value.rounded(.towardZero)
