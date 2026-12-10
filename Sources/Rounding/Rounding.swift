@@ -1,4 +1,5 @@
 public import Order
+public import Parity
 
 public enum Rounding: Sendable, Hashable {
     case direction(Direction)
@@ -16,14 +17,6 @@ extension Rounding {
     public static var away: Self { .direction(.away) }
     public static var even: Self { .nearest(.even) }
 
-    /// Whether this rule moves the magnitude of the integral part up by one.
-    ///
-    /// - Parameters:
-    ///   - sign: The sign of the value that is rounded.
-    ///   - parity: The parity of its integral part (the value rounded toward zero).
-    ///   - fraction: How the magnitude of the fractional part compares to one half;
-    ///     `nil` when the value is integral.
-    /// - Throws: ``Rounding/Error/inexact`` for ``Rounding/exact`` when the value is not integral.
     public func increments(
         sign: FloatingPointSign,
         parity: Parity,

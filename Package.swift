@@ -8,10 +8,15 @@ let package = Package(
         .library(name: "Rounding", targets: ["Rounding"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/order", branch: "main")
+        .package(url: "https://github.com/rule-codes/order", branch: "main"),
+        .package(url: "https://github.com/rule-codes/parity", branch: "main"),
     ],
     targets: [
-        .target(name: "Rounding", dependencies: [.product(name: "Order", package: "order")], path: "Sources/Rounding"),
+        .target(
+            name: "Rounding",
+            dependencies: [.product(name: "Order", package: "order"), .product(name: "Parity", package: "parity")],
+            path: "Sources/Rounding"
+        ),
         .testTarget(name: "Rounding Tests", dependencies: [.target(name: "Rounding")], path: "Tests/Rounding Tests"),
     ],
     swiftLanguageModes: [.v6]
