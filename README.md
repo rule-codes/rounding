@@ -31,3 +31,4 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Rounding.Direction` (enum)
 - `Rounding.Error` (enum)
 - `Rounding.Nearest` (enum)
+- `Rounding.Shift` (struct)
