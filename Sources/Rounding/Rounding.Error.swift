@@ -1,3 +1,3 @@
 extension Rounding {
-    public enum Error: Swift::Error, Sendable, Equatable { case nonfinite, inexact }
+    public enum Error: Swift::Error, Equatable { case nonfinite, inexact }
 }
